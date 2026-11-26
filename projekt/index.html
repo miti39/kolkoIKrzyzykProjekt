@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Kółko i krzyżyk</title>
     <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@
                         imieO = prompt("Podaj POPRAWNIE imie gracza O").trim()
                     }
                     $("#imieGraczO").text(imieO)
-                    $("#imieGraczX").text("ROBOCIK")
+                    $("#imieGraczX").text("Robocik")
                     graZRobotem();
                 });
                 
@@ -76,7 +76,7 @@
 
             $("#nowaGra").on("click", function(){
                 for(let i = 0; i < 9; i++){
-                    plansza[i] = i + 1
+                    plansza[i] = ""
                 }
                 $("#pole0").text("").removeClass("wygranePole")
                 $("#pole1").text("").removeClass("wygranePole")
@@ -98,7 +98,7 @@
                     rozpoczynaGracz = "o"
                 }
                 $("#wyswietlaczKogoTura").text("")
-                $("#wyswietlaczKogoTura").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                $("#wyswietlaczKogoTura").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                 
 
                 if(przeciwnik == "robot" && kolejGracza == "x"){
@@ -108,13 +108,13 @@
 
         });
 
-        //robie tak bo inaczej "o" odrazu wygrywa
-        let plansza = ["1","2","3","4","5","6","7","8","9"]
+        let plansza = ["","","","","","","","",""]
         let kolejGracza = "o"
         let rozpoczynaGracz = "o"
 
         let wygraneO = 0
         let wygraneX = 0
+        let remisy = 0
 
         let przeciwnik = ""
         let ruchRobota = 1
@@ -127,16 +127,16 @@
                 kolejGracza = "o"
             }
             $("#wyswietlaczKogoTura").text("")
-            $("#wyswietlaczKogoTura").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+            $("#wyswietlaczKogoTura").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
         }
         
         //Funkcja wykrywa który kafelej jest naciśnięty i dodaje do niego odpowiedni obrazek oraz zprawdza czy doszło do końca gry 
         function runda(){
             for(let i = 0; i < 9; i++){
                 $("#pole" + i).on("click", function(){
-                    if(plansza[i] == i + 1){
+                    if(plansza[i] == ""){
                         plansza[i] = kolejGracza
-                        $(this).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                        $(this).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                         
                         czyWygral()
                         
@@ -164,10 +164,10 @@
         //Bot nie dąży do wygranej jedynie blokuje twoje ruchy
         function trybDefensywny(){
             //Pierwsza tura
-            if(plansza[4] == "5"){
+            if(plansza[4] == ""){
                 console.log(plansza[4])
                 plansza[4] = kolejGracza;
-                $("#pole4").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                $("#pole4").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                 odswiezanieObrazkaKolejki()
                 return;
             }
@@ -175,69 +175,69 @@
             //Druga tura i następne
             for(let i = 0; i < 9; i += 3){
                 //Obrona w poziomie
-                if(plansza[i] == "o" && plansza[i + 1] == "o" && plansza[i + 2] == i + 3){
+                if(plansza[i] == "o" && plansza[i + 1] == "o" && plansza[i + 2] == ""){
                     plansza[i + 2] = kolejGracza;
-                    $("#pole" + (i + 2)).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + (i + 2)).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
-                if(plansza[i] == "o" && plansza[i + 2] == "o" && plansza[i + 1] == i + 2){
+                if(plansza[i] == "o" && plansza[i + 2] == "o" && plansza[i + 1] == ""){
                     plansza[i + 1] = kolejGracza;
-                    $("#pole" + (i + 1)).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + (i + 1)).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
-                if(plansza[i + 1] == "o" && plansza[i + 2] == "o" && plansza[i] == i + 1){
+                if(plansza[i + 1] == "o" && plansza[i + 2] == "o" && plansza[i] == ""){
                     plansza[i] = kolejGracza;
-                    $("#pole" + i).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + i).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
             }
             for(let i = 0; i < 3; i++){
                 //Obrona w pionie
-                if(plansza[i] == "o" && plansza[i + 3] == "o" && plansza[i + 6] == i + 7){
+                if(plansza[i] == "o" && plansza[i + 3] == "o" && plansza[i + 6] == ""){
                     console.log("eas")
                     plansza[i + 6] = kolejGracza;
-                    $("#pole" + (i + 6)).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + (i + 6)).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
-                if(plansza[i] == "o" && plansza[i + 6] == "o" && plansza[i + 3] == i + 4){
+                if(plansza[i] == "o" && plansza[i + 6] == "o" && plansza[i + 3] == ""){
                     plansza[i + 3] = kolejGracza;
-                    $("#pole" + (i + 3)).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + (i + 3)).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
-                if(plansza[i + 3] == "o" && plansza[i + 6] == "o" && plansza[i] == i + 1){
+                if(plansza[i + 3] == "o" && plansza[i + 6] == "o" && plansza[i] == ""){
                     plansza[i] = kolejGracza;
-                    $("#pole" + i).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + i).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
             }
             //Obrona na ukos 
-            if(plansza[0] == "o" && plansza[4] == "o" && plansza[8] == 9){
+            if(plansza[0] == "o" && plansza[4] == "o" && plansza[8] == ""){
                 plansza[8] = kolejGracza;
-                $("#pole8").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                $("#pole8").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                 czyWygral()
                 return;
             }
-            if(plansza[4] == "o" && plansza[8] == "o" && plansza[0] == 1){
+            if(plansza[4] == "o" && plansza[8] == "o" && plansza[0] == ""){
                 plansza[0] = kolejGracza;
-                $("#pole0").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                $("#pole0").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                 czyWygral()
                 return;
             }
-            if(plansza[2] == "o" && plansza[4] == "o" && plansza[6] == 7){
+            if(plansza[2] == "o" && plansza[4] == "o" && plansza[6] == ""){
                 plansza[6] = kolejGracza;
-                $("#pole6").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                $("#pole6").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                 czyWygral()
                 return;
             }
-            if(plansza[4] == "o" && plansza[6] == "o" && plansza[2] == 3){
+            if(plansza[4] == "o" && plansza[6] == "o" && plansza[2] == ""){
                 plansza[2] = kolejGracza;
-                $("#pole2").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                $("#pole2").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                 czyWygral()
                 return;
             }
@@ -249,69 +249,69 @@
             //Szuka podstawowych sposobów na wygraną
             for(let i = 0; i < 9; i += 3){
                 //Atak w poziomie
-                if(plansza[i] == "x" && plansza[i + 1] == "x" && plansza[i + 2] == i + 3){
+                if(plansza[i] == "x" && plansza[i + 1] == "x" && plansza[i + 2] == ""){
                     plansza[i + 2] = kolejGracza;
-                    $("#pole" + (i + 2)).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + (i + 2)).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
-                if(plansza[i] == "x" && plansza[i + 2] == "x" && plansza[i + 1] == i + 2){
+                if(plansza[i] == "x" && plansza[i + 2] == "x" && plansza[i + 1] == ""){
                     plansza[i + 1] = kolejGracza;
-                    $("#pole" + (i + 1)).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + (i + 1)).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
-                if(plansza[i + 1] == "x" && plansza[i + 2] == "x" && plansza[i] == i + 1){
+                if(plansza[i + 1] == "x" && plansza[i + 2] == "x" && plansza[i] == ""){
                     plansza[i] = kolejGracza;
-                    $("#pole" + i).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + i).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
             }
             for(let i = 0; i < 3; i++){
                 //atak w pionie
-                if(plansza[i] == "x" && plansza[i + 3] == "x" && plansza[i + 6] == i + 7){
+                if(plansza[i] == "x" && plansza[i + 3] == "x" && plansza[i + 6] == ""){
                     plansza[i + 6] = kolejGracza;
-                    $("#pole" + (i + 6)).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + (i + 6)).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
-                if(plansza[i] == "x" && plansza[i + 6] == "x" && plansza[i + 3] == i + 4){
+                if(plansza[i] == "x" && plansza[i + 6] == "x" && plansza[i + 3] == ""){
                     plansza[i + 3] = kolejGracza;
-                    $("#pole" + (i + 3)).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + (i + 3)).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
-                if(plansza[i + 3] == "x" && plansza[i + 6] == "x" && plansza[i] == i + 1){
+                if(plansza[i + 3] == "x" && plansza[i + 6] == "x" && plansza[i] == ""){
                     plansza[i] = kolejGracza;
                     console.log("rak")
-                    $("#pole" + i).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + i).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
             }
             //atak na ukos 
-            if(plansza[0] == "x" && plansza[4] == "x" && plansza[8] == 9){
+            if(plansza[0] == "x" && plansza[4] == "x" && plansza[8] == ""){
                 plansza[8] = kolejGracza;
-                $("#pole8").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                $("#pole8").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                 czyWygral()
                 return;
             }
-            if(plansza[4] == "x" && plansza[8] == "x" && plansza[0] == 1){
+            if(plansza[4] == "x" && plansza[8] == "x" && plansza[0] == ""){
                 plansza[0] = kolejGracza;
-                $("#pole0").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                $("#pole0").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                 czyWygral()
                 return;
             }
-            if(plansza[2] == "x" && plansza[4] == "x" && plansza[6] == 7){
+            if(plansza[2] == "x" && plansza[4] == "x" && plansza[6] == ""){
                 plansza[6] = kolejGracza;
-                $("#pole6").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                $("#pole6").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                 czyWygral()
                 return;
             }
-            if(plansza[4] == "x" && plansza[6] == "x" && plansza[2] == 3){
+            if(plansza[4] == "x" && plansza[6] == "x" && plansza[2] == ""){
                 plansza[2] = kolejGracza;
-                $("#pole2").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                $("#pole2").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                 czyWygral()
                 return;
             }
@@ -324,53 +324,53 @@
         function trybAtakujacy(){
             //Próbuje zrobić widełki
             if(plansza[0] == "x" && plansza[4] == "x" && plansza[8] == "o"){
-                if(plansza[2] == "3"){
+                if(plansza[2] == "" && plansza[1] == ""){
                     plansza[2] = kolejGracza;
-                    $("#pole2").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole2").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
-                }else if(plansza[6] == "7"){
+                }else if(plansza[6] == "" && plansza[7] == ""){
                     plansza[6] = kolejGracza;
-                    $("#pole6").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole6").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
             }
             else if(plansza[0] == "o" && plansza[4] == "x" && plansza[8] == "x"){
-                if(plansza[2] == "3"){
+                if(plansza[2] == "" && plansza[5] == ""){
                     plansza[2] = kolejGracza;
-                    $("#pole2").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole2").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
-                }else if(plansza[6] == "7"){
+                }else if(plansza[6] == "" && plansza[7] == ""){
                     plansza[6] = kolejGracza;
-                    $("#pole6").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole6").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
             }
             else if(plansza[2] == "x" && plansza[4] == "x" && plansza[6] == "o"){
-                if(plansza[0] == "1"){
+                if(plansza[0] == "" && plansza[1] == ""){
                     plansza[0] = kolejGracza;
-                    $("#pole0").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole0").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
-                }else if(plansza[8] == "9"){
+                }else if(plansza[8] == "" && plansza[5] == ""){
                     plansza[8] = kolejGracza;
-                    $("#pole8").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole8").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
             }
             else if(plansza[2] == "o" && plansza[4] == "x" && plansza[6] == "x"){
-                if(plansza[0] == "1"){
+                if(plansza[0] == "" && plansza[3] == ""){
                     plansza[0] = kolejGracza;
-                    $("#pole0").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole0").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
-                }else if(plansza[8] == "9"){
+                }else if(plansza[8] == "" && plansza[7] == ""){
                     plansza[8] = kolejGracza;
-                    $("#pole8").append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole8").append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     czyWygral()
                     return;
                 }
@@ -379,18 +379,18 @@
 
             //zajmuje jeden z rogów jeśli nie ma rzadnego dobrego ataku by zwiększyć szanse na widełki w nastempnym ruchu
             for(let i = 0; i < 9; i += 2){
-                if(plansza[i] == i + 1 && i != 4){
+                if(plansza[i] == "" && i != 4){
                     plansza[i] = kolejGracza;
-                    $("#pole" + i).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + i).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     odswiezanieObrazkaKolejki()
                     return;
                 }
             }
             //Jak już nie ma co zrobić to leci po kolei byle by zająć jakieś pole
             for(let i = 1; i < 9; i += 2){
-                if(plansza[i] == i + 1){
+                if(plansza[i] == ""){
                     plansza[i] = kolejGracza;
-                    $("#pole" + i).append('<img src="'+ kolejGracza +'.png" width="200px" height="200px">')
+                    $("#pole" + i).append('<img src="obrazki/'+ kolejGracza +'.png" width="200px" height="200px">')
                     odswiezanieObrazkaKolejki()
                     return;
                 }
@@ -404,8 +404,16 @@
         }
         //Funkcja sprawdza czy w danej rundzie wygrałeś jeśli tak to przyznaje ci punkt i odświeza tabele wyników
         function czyWygral(){
+            
+            let licznikZajetychPul = 0;
+            for(i = 0; i < 9; i++){
+                if(plansza[i] != "o" && plansza[i] != "x"){
+                    licznikZajetychPul++;
+                }
+            }
+
             // Wygrana w wierszach
-            if(plansza[0] == plansza[1] && plansza[1] == plansza[2]){
+            if(plansza[0] == plansza[1] && plansza[1] == plansza[2] && plansza[1] != ""){
                 
                 $("#pole0").addClass("wygranePole")
                 $("#pole1").addClass("wygranePole")
@@ -424,7 +432,7 @@
 
                 return;
             }
-            if(plansza[3] == plansza[4] && plansza[4] == plansza[5]){
+            if(plansza[3] == plansza[4] && plansza[4] == plansza[5] && plansza[4] != ""){
                 
                 $("#pole3").addClass("wygranePole")
                 $("#pole4").addClass("wygranePole")
@@ -442,7 +450,7 @@
                 }
                 return;
             }
-            if(plansza[6] == plansza[7] && plansza[7] == plansza[8]){
+            if(plansza[6] == plansza[7] && plansza[7] == plansza[8] && plansza[7] != ""){
                 
                 $("#pole6").addClass("wygranePole")
                 $("#pole7").addClass("wygranePole")
@@ -462,7 +470,7 @@
             }
 
             // Wygrana na ukos
-            if(plansza[0] == plansza[4] && plansza[4] == plansza[8]){
+            if(plansza[0] == plansza[4] && plansza[4] == plansza[8] && plansza[4] != ""){
                 
                 $("#pole0").addClass("wygranePole")
                 $("#pole4").addClass("wygranePole")
@@ -480,7 +488,7 @@
                 }
                 return;
             }
-            if(plansza[2] == plansza[4] && plansza[4] == plansza[6]){
+            if(plansza[2] == plansza[4] && plansza[4] == plansza[6] && plansza[4] != ""){
                 
                 $("#pole2").addClass("wygranePole")
                 $("#pole4").addClass("wygranePole")
@@ -500,7 +508,7 @@
             }
 
             //Wygrana w kolumnie
-            if(plansza[0] == plansza[3] && plansza[3] == plansza[6]){
+            if(plansza[0] == plansza[3] && plansza[3] == plansza[6] && plansza[3] != ""){
                 
                 $("#pole0").addClass("wygranePole")
                 $("#pole3").addClass("wygranePole")
@@ -518,7 +526,7 @@
                 }
                 return;
             }
-            if(plansza[1] == plansza[4] && plansza[4] == plansza[7]){
+            if(plansza[1] == plansza[4] && plansza[4] == plansza[7] && plansza[4] != ""){
                 
                 $("#pole1").addClass("wygranePole")
                 $("#pole4").addClass("wygranePole")
@@ -536,7 +544,7 @@
                 }
                 return;
             }
-            if(plansza[2] == plansza[5] && plansza[5] == plansza[8]){
+            if(plansza[2] == plansza[5] && plansza[5] == plansza[8] && plansza[5] != ""){
                 
                 $("#pole2").addClass("wygranePole")
                 $("#pole5").addClass("wygranePole")
@@ -553,6 +561,12 @@
                     $("#wynikGraczKrzyzyk").text(wygraneX)
                 }
                 return;
+            }
+            
+            console.log(licznikZajetychPul)
+            if(licznikZajetychPul == 0){
+                remisy++;
+                $("#remisy").text(remisy)
             }
 
             odswiezanieObrazkaKolejki()
@@ -592,7 +606,7 @@
                 <div class="ktoIdzieKontener">
                     <h2>TERAZ KOLEJ:</h2>
                     <br>
-                    <p id="wyswietlaczKogoTura"><img src="o.png" width="200px" height="200px"></p>
+                    <p id="wyswietlaczKogoTura"><img src="obrazki/o.png" width="200px" height="200px"></p>
                 </div>
             </div>
             <div class="col-lg-4">
@@ -624,6 +638,7 @@
                     <h3 class="wyniki"><span id="imieGraczO"></span>: <span id="wynikGraczKolko">0</span></h3>
                         <br>
                     <h3 class="wyniki"><span id="imieGraczX"></span>: <span id="wynikGraczKrzyzyk">0</span></h3>
+                    <h3 class="wyniki">Remisy: <span id="remisy">0</span></h3>
                 </div>
                 <button class="guzikRezet" id="czyszczenieTabeli">ZRESETUJ WYNIK</button>
             </div>
